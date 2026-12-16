@@ -38,4 +38,4 @@ Zvichajni Text
 
 ![Opus](Witcher.jpg)
 
-:U+1F336:
+:U+221E:
