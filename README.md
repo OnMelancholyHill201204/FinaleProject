@@ -26,3 +26,12 @@ Zvichajni Text
       </div>
 </header>
 ```
+
+# Tabl
+|Pruznachenia | Teg |
+| --- | --- |
+| Zagolovok 1 rivnya | h1 |
+| Zagolovok 2 rivnya | h2 |
+| Zagolovok 3 rivnya | h3 |
+| Zagolovok 4 rivnya | h4 |
+| Zagolovok storinki | title |
