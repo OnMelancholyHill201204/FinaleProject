@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реєстрація | CultLog</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cl-bg: #f6f4f0;
+      --cl-surface: #ffffff;
+      --cl-ink: #1a1a1a;
+      --cl-muted: #5f5f5f;
+      --cl-line: #e4e0d8;
+      --cl-dark: #141414;
+      --cl-dark-soft: #222222;
+      --cl-accent: #8b0000;
+      --cl-ok: #2d6a4f;
+      --cl-warn: #b07d2b;
+      --cl-radius: 16px;
+      --cl-font-serif: 'Playfair Display', Georgia, serif;
+      --cl-font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    /* Zero-specificity fallback styles so css/style.css always takes priority if present */
+    :where(body) {
+      margin: 0;
+      font-family: var(--cl-font-sans);
+      background-color: var(--cl-bg);
+      color: var(--cl-ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(.wrapper) {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :where(.header) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 40px;
+      background: var(--cl-surface);
+      border-bottom: 1px solid var(--cl-line);
+    }
+
+    :where(.header a) {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    :where(.logo) {
+      margin: 0;
+      font-family: var(--cl-font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    :where(.nav-list) {
+      list-style: none;
+      display: flex;
+      gap: 28px;
+      margin: 0;
+      padding: 0;
+    }
+
+    :where(.nav-link) {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--cl-muted);
+      transition: color 0.2s ease;
+    }
+
+    :where(.nav-link:hover) {
+      color: var(--cl-ink);
+    }
+
+    :where(.header-buttons) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    :where(.btn-outline) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 18px;
+      border: 1px solid var(--cl-ink);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--cl-ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    :where(.btn-outline:hover) {
+      background: var(--cl-ink);
+      color: #fff;
+    }
+
+    :where(.btn-solid) {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border: 1px solid var(--cl-ink);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      background: var(--cl-ink);
+      color: #fff;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+
+    :where(.btn-solid:hover) {
+      opacity: 0.9;
+    }
+
+    :where(.footer) {
+      margin-top: auto;
+      padding: 24px 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--cl-muted);
+      border-top: 1px solid var(--cl-line);
+      background: var(--cl-surface);
+    }
+
+    /* === Auth Page Layout === */
+    .auth-main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 64px;
+      box-sizing: border-box;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      background: var(--cl-surface);
+      border: 1px solid var(--cl-line);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+      font-family: var(--cl-font-sans);
+      box-sizing: border-box;
+    }
+
+    .auth-shell *,
+    .auth-shell *::before,
+    .auth-shell *::after {
+      box-sizing: border-box;
+    }
+
+    /* Left editorial column */
+    .auth-aside {
+      background: linear-gradient(160deg, #161616 0%, #23201e 100%);
+      color: #f4f2ee;
+      padding: 44px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      position: relative;
+    }
+
+    .auth-aside::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(139, 0, 0, 0.28), transparent 52%);
+      pointer-events: none;
+    }
+
+    .auth-aside > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #cfcac0;
+      margin-bottom: 18px;
+    }
+
+    .auth-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c93b3b;
+      display: inline-block;
+    }
+
+    .auth-aside-title {
+      font-family: var(--cl-font-serif);
+      font-size: 34px;
+      line-height: 1.18;
+      margin: 0 0 16px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .auth-aside-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #cbc6bc;
+      margin: 0 0 28px;
+      font-weight: 300;
+    }
+
+    .auth-perks {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .auth-perks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e4e0d8;
+    }
+
+    .auth-perk-num {
+      font-family: var(--cl-font-serif);
+      font-style: italic;
+      color: #c93b3b;
+      font-size: 14px;
+      min-width: 22px;
+      padding-top: 1px;
+    }
+
+    .auth-quote-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .auth-quote-rating {
+      display: inline-block;
+      background: #fff;
+      color: #141414;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .auth-quote-text {
+      font-family: var(--cl-font-serif);
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #f4f2ee;
+      margin: 0 0 12px;
+    }
+
+    .auth-quote-meta {
+      font-size: 12px;
+      color: #b7b1a6;
+    }
+
+    .auth-sync-list {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      color: #a8a298;
+      line-height: 1.6;
+    }
+
+    .auth-sync-list strong {
+      color: #e4e0d8;
+      font-weight: 500;
+    }
+
+    /* Right form column */
+    .auth-panel {
+      padding: 40px 42px;
+      background: var(--cl-surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f3f1ec;
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 28px;
+    }
+
+    .auth-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-family: var(--cl-font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--cl-muted);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .auth-tab.is-active {
+      background: var(--cl-surface);
+      color: var(--cl-ink);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .auth-heading {
+      margin: 0 0 6px;
+      font-family: var(--cl-font-serif);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--cl-ink);
+    }
+
+    .auth-subheading {
+      margin: 0 0 24px;
+      font-size: 13px;
+      color: var(--cl-muted);
+    }
+
+    /* Avatar selector */
+    .avatar-picker {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--cl-line);
+      border-radius: 14px;
+      background: #faf9f6;
+      margin-bottom: 20px;
+    }
+
+    .avatar-preview-img {
+      width: 62px;
+      height: 62px;
+      border-radius: 14px;
+      background: #eae6de;
+      border: 1px solid #d9d4ca;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+
+    .avatar-picker-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .avatar-picker-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--cl-ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .avatar-styles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .avatar-style-btn {
+      appearance: none;
+      border: 1px solid #d6d1c6;
+      background: #fff;
+      color: #444;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-family: var(--cl-font-sans);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .avatar-style-btn:hover {
+      border-color: var(--cl-ink);
+      color: var(--cl-ink);
+    }
+
+    .avatar-style-btn.is-selected {
+      background: var(--cl-ink);
+      border-color: var(--cl-ink);
+      color: #fff;
+    }
+
+    /* Form fields */
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .auth-form[hidden],
+    .auth-success[hidden] {
+      display: none;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--cl-ink);
+    }
+
+    .field-label span {
+      color: var(--cl-muted);
+      font-weight: 400;
+    }
+
+    .field-input,
+    .field-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d9d4ca;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--cl-ink);
+      font-family: var(--cl-font-sans);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input::placeholder,
+    .field-textarea::placeholder {
+      color: #9b958a;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      border-color: var(--cl-ink);
+      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
+    }
+
+    .field-input.is-invalid {
+      border-color: var(--cl-accent);
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.08);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 66px;
+      line-height: 1.45;
+    }
+
+    .prefix-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .prefix-symbol {
+      position: absolute;
+      left: 13px;
+      font-size: 13.5px;
+      color: var(--cl-muted);
+      pointer-events: none;
+    }
+
+    .prefix-wrap .field-input {
+      padding-left: 28px;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap .field-input {
+      padding-right: 46px;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 8px;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--cl-muted);
+      font-size: 12px;
+      font-family: var(--cl-font-sans);
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .toggle-pw:hover {
+      color: var(--cl-ink);
+      background: #f1efe9;
+    }
+
+    .pw-meter {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .pw-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      flex: 1;
+    }
+
+    .pw-bar {
+      height: 4px;
+      border-radius: 99px;
+      background: #e6e2da;
+      transition: background 0.2s ease;
+    }
+
+    .pw-hint {
+      font-size: 11px;
+      color: var(--cl-muted);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .field-error {
+      font-size: 11.5px;
+      color: var(--cl-accent);
+      min-height: 0;
+      display: none;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    /* Category pills */
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cat-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cat-pill span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #d6d1c6;
+      background: #faf9f6;
+      color: #444;
+      font-size: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .cat-pill input:checked + span {
+      background: var(--cl-ink);
+      border-color: var(--cl-ink);
+      color: #fff;
+    }
+
+    .cat-pill input:focus-visible + span {
+      box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.15);
+    }
+
+    /* Checkbox */
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--cl-muted);
+      line-height: 1.45;
+      cursor: pointer;
+      margin-top: 2px;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+      accent-color: var(--cl-ink);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .check-row a {
+      color: var(--cl-ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .auth-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px 22px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--cl-ink);
+      color: #fff;
+      font-family: var(--cl-font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .auth-submit:hover {
+      background: #2c2c2c;
+    }
+
+    .auth-submit:active {
+      transform: translateY(1px);
+    }
+
+    .auth-switch-note {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--cl-muted);
+      margin: 6px 0 0;
+    }
+
+    .auth-switch-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: var(--cl-ink);
+      font-weight: 600;
+      font-family: var(--cl-font-sans);
+      font-size: 12.5px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .login-extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+    }
+
+    .login-extras a {
+      color: var(--cl-muted);
+      text-decoration: none;
+    }
+
+    .login-extras a:hover {
+      color: var(--cl-ink);
+      text-decoration: underline;
+    }
+
+    /* Success state */
+    .auth-success {
+      text-align: center;
+      padding: 20px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .success-badge {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cl-ok);
+      background: #e8f3ed;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .success-avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 20px;
+      border: 2px solid var(--cl-line);
+      background: #f3f1ec;
+    }
+
+    .success-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .success-tag {
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #f3f1ec;
+      color: var(--cl-ink);
+    }
+
+    .success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+      width: 100%;
+    }
+
+    .success-actions a {
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .success-btn-primary {
+      background: var(--cl-ink);
+      color: #fff;
+    }
+
+    .success-btn-secondary {
+      border: 1px solid #d6d1c6;
+      color: var(--cl-ink);
+      background: #fff;
+    }
+
+    .auth-status-banner {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      background: #fdf2f2;
+      border: 1px solid #f0caca;
+      color: var(--cl-accent);
+      display: none;
+    }
+
+    .auth-status-banner.is-visible {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .auth-aside {
+        padding: 32px 26px;
+      }
+
+      .auth-aside-title {
+        font-size: 28px;
+      }
+
+      .auth-panel {
+        padding: 28px 22px;
+      }
+
+      :where(.header) {
+        padding: 16px 20px;
+        flex-wrap: wrap;
+      }
+
+      :where(.nav-list) {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+
+      .avatar-picker {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .auth-main {
+        padding: 24px 12px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <header class="header">
+      <div class="header-left">
+        <a href="index.html"><h1 class="logo">CultLog.</h1></a>
+      </div>
+      <div class="header-center">
+        <nav>
+          <ul class="nav-list">
+            <li><a href="index.html#feed" class="nav-link">Стрічка</a></li>
+            <li><a href="index.html#categories" class="nav-link">Каталог</a></li>
+            <li><a href="profile.html" class="nav-link">Мої списки</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-right">
+        <div class="header-buttons">
+          <a href="#login" class="btn-outline" id="header-login-btn">Увійти</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-shell">
+
+        <!-- Ліва колонка: естетика CultLog -->
+        <aside class="auth-aside">
+          <div>
+            <div class="auth-kicker">
+              <span class="auth-kicker-dot"></span>
+              <span>Особистий щоденник гіка</span>
+            </div>
+            <h2 class="auth-aside-title">Мистецтво потребує оцінки.</h2>
+            <p class="auth-aside-text">
+              Збирай фільми, відеоігри, книги, настілки, аніме та альбоми в одному охайному архіві. Став чесні оцінки, пиши короткі думки та порівнюй смаки.
+            </p>
+
+            <ul class="auth-perks">
+              <li>
+                <span class="auth-perk-num">01</span>
+                <span>Власні списки та фаворити 10/10 у шести категоріях.</span>
+              </li>
+              <li>
+                <span class="auth-perk-num">02</span>
+                <span>Генерація унікального аватара прямо під твій нікнейм.</span>
+              </li>
+              <li>
+                <span class="auth-perk-num">03</span>
+                <span>Стрічка «Гарячих думок» без зайвого візуального шуму.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="auth-quote-card">
+              <span class="auth-quote-rating">10/10</span>
+              <p class="auth-quote-text">«Нарешті не треба тримати оцінки в нотатках телефону. Дюна — 9/10, усе інше — під настрій.»</p>
+              <div class="auth-quote-meta">@cult_critic • Щойно приєднався</div>
+            </div>
+            <div class="auth-sync-list">
+              <strong>Після входу доступна синхронізація:</strong><br>
+              Spotify · Steam · Letterboxd · MyAnimeList · Goodreads · BGG
+            </div>
+          </div>
+        </aside>
+
+        <!-- Права колонка: форми -->
+        <section class="auth-panel" aria-label="Реєстрація та вхід">
+
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab is-active" id="tab-register" role="tab" aria-selected="true" aria-controls="register-form">
+              Реєстрація
+            </button>
+            <button type="button" class="auth-tab" id="tab-login" role="tab" aria-selected="false" aria-controls="login-form">
+              Увійти
+            </button>
+          </div>
+
+          <div id="auth-heading-block">
+            <h2 class="auth-heading" id="auth-title">Створи свій CultLog</h2>
+            <p class="auth-subheading" id="auth-subtitle">Займе менше хвилини — і твій профіль готовий.</p>
+          </div>
+
+          <!-- Форма реєстрації -->
+          <form class="auth-form" id="register-form" novalidate>
+
+            <!-- Живий вибір аватара DiceBear (як в index.html та profile.html) -->
+            <div class="avatar-picker">
+              <img
+                id="avatar-preview"
+                class="avatar-preview-img"
+                src="https://api.dicebear.com/9.x/pixel-art/svg?seed=CultFan"
+                alt="Попередній перегляд аватара"
+              >
+              <div class="avatar-picker-body">
+                <span class="avatar-picker-label">Стиль аватара (оновлюється від нікнейму)</span>
+                <div class="avatar-styles" id="avatar-styles">
+                  <button type="button" class="avatar-style-btn is-selected" data-style="pixel-art">Pixel Art</button>
+                  <button type="button" class="avatar-style-btn" data-style="bottts">Bottts</button>
+                  <button type="button" class="avatar-style-btn" data-style="adventurer">Adventurer</button>
+                  <button type="button" class="avatar-style-btn" data-style="avataaars">Avataaars</button>
+                  <button type="button" class="avatar-style-btn" data-style="fun-emoji">Emoji</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="reg-name">Ім'я в профілі</label>
+                <input class="field-input" type="text" id="reg-name" name="name" placeholder="Наприклад, Олексій" autocomplete="name" required>
+                <span class="field-error" id="err-reg-name">Вкажи ім'я (від 2 символів).</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="reg-username">Нікнейм</label>
+                <div class="prefix-wrap">
+                  <span class="prefix-symbol">@</span>
+                  <input class="field-input" type="text" id="reg-username" name="username" placeholder="kino_snob" autocomplete="username" required>
+                </div>
+                <span class="field-error" id="err-reg-username">Латиниця, цифри або «_» (3–20 символів).</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="reg-email">Електронна пошта</label>
+              <input class="field-input" type="email" id="reg-email" name="email" placeholder="you@example.com" autocomplete="email" required>
+              <span class="field-error" id="err-reg-email">Введи коректний email.</span>
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label class="field-label" for="reg-password">Пароль</label>
+                <div class="password-wrap">
+                  <input class="field-input" type="password" id="reg-password" name="password" placeholder="Мінімум 6 символів" autocomplete="new-password" required>
+                  <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Показати пароль">Показ.</button>
+                </div>
+                <div class="pw-meter" aria-hidden="true">
+                  <div class="pw-bars">
+                    <span class="pw-bar"></span>
+                    <span class="pw-bar"></span>
+                    <span class="pw-bar"></span>
+                    <span class="pw-bar"></span>
+                  </div>
+                  <span class="pw-hint" id="pw-hint">Надійність</span>
+                </div>
+                <span class="field-error" id="err-reg-password">Пароль має бути від 6 символів.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="reg-confirm">Ще раз пароль</label>
+                <div class="password-wrap">
+                  <input class="field-input" type="password" id="reg-confirm" name="confirmPassword" placeholder="Повтори пароль" autocomplete="new-password" required>
+                  <button type="button" class="toggle-pw" data-target="reg-confirm" aria-label="Показати пароль">Показ.</button>
+                </div>
+                <span class="field-error" id="err-reg-confirm">Паролі не збігаються.</span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="reg-bio">Короткий опис <span>(необов'язково)</span></label>
+              <textarea class="field-textarea" id="reg-bio" name="bio" maxlength="160" placeholder="Шукаю глибокі сенси, граю у PvP та колекціоную настілки..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">Що досліджуєш найчастіше? <span>(можна кілька)</span></span>
+              <div class="cat-pills">
+                <label class="cat-pill"><input type="checkbox" name="categories" value="Кіно & Серіали" checked><span>Кіно &amp; Серіали</span></label>
+                <label class="cat-pill"><input type="checkbox" name="categories" value="Відеоігри" checked><span>Відеоігри</span></label>
+                <label class="cat-pill"><input type="checkbox" name="categories" value="Книги & Комікси"><span>Книги &amp; Комікси</span></label>
+                <label class="cat-pill"><input type="checkbox" name="categories" value="Настільні ігри"><span>Настільні ігри</span></label>
+                <label class="cat-pill"><input type="checkbox" name="categories" value="Аніме & Манга"><span>Аніме &amp; Манга</span></label>
+                <label class="cat-pill"><input type="checkbox" name="categories" value="Музика"><span>Музика</span></label>
+              </div>
+            </div>
+
+            <label class="check-row">
+              <input type="checkbox" id="reg-terms" required>
+              <span>Погоджуюся з <a href="#terms" onclick="event.preventDefault(); alert('Правила прості: жодних спойлерів без попередження та повага до чужих оцінок.');">правилами спільноти CultLog</a> і політикою конфіденційності.</span>
+            </label>
+            <span class="field-error" id="err-reg-terms">Потрібно підтвердити згоду з правилами.</span>
+
+            <button type="submit" class="auth-submit">Створити профіль</button>
+
+            <p class="auth-switch-note">
+              Вже маєш щоденник?
+              <button type="button" class="auth-switch-link" data-switch="login">Увійти</button>
+            </p>
+          </form>
+
+          <!-- Форма входу -->
+          <form class="auth-form" id="login-form" novalidate hidden>
+            <div class="auth-status-banner" id="login-status"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="login-identity">Email або @нікнейм</label>
+              <input class="field-input" type="text" id="login-identity" placeholder="you@example.com або @kino_snob" autocomplete="username" required>
+              <span class="field-error" id="err-login-identity">Введи email або нікнейм.</span>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="login-password">Пароль</label>
+              <div class="password-wrap">
+                <input class="field-input" type="password" id="login-password" placeholder="Твій пароль" autocomplete="current-password" required>
+                <button type="button" class="toggle-pw" data-target="login-password" aria-label="Показати пароль">Показ.</button>
+              </div>
+              <span class="field-error" id="err-login-password">Введи пароль.</span>
+            </div>
+
+            <div class="login-extras">
+              <label class="check-row" style="margin: 0;">
+                <input type="checkbox" id="login-remember" checked>
+                <span>Запам'ятати мене</span>
+              </label>
+              <a href="#reset" onclick="event.preventDefault(); alert('Функція відновлення пароля буде доступна після підключення бекенду.');">Забули пароль?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">Увійти в CultLog</button>
+
+            <p class="auth-switch-note">
+              Вперше тут?
+              <button type="button" class="auth-switch-link" data-switch="register">Створити акаунт</button>
+            </p>
+          </form>
+
+          <!-- Стан успішної реєстрації / входу -->
+          <div class="auth-success" id="auth-success" hidden>
+            <span class="success-badge">Акаунт активовано (демо)</span>
+            <img id="success-avatar" class="success-avatar" src="" alt="Твій аватар">
+            <h3 class="auth-heading" id="success-title" style="margin: 0;">Ласкаво просимо!</h3>
+            <p class="auth-subheading" id="success-handle" style="margin: 0;"></p>
+            <div class="success-tags" id="success-tags"></div>
+            <p class="auth-subheading" style="max-width: 360px; margin: 4px 0 0;">
+              Дані збережено локально у твоєму браузері (<code>localStorage</code>) — готово до підключення бекенду.
+            </p>
+            <div class="success-actions">
+              <a href="profile.html" class="success-btn-primary">Перейти до профілю</a>
+              <a href="index.html#feed" class="success-btn-secondary">Гортати стрічку</a>
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 CultLog. Твій Гік-Щоденник.</p>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const tabRegister = document.getElementById('tab-register');
+      const tabLogin = document.getElementById('tab-login');
+      const registerForm = document.getElementById('register-form');
+      const loginForm = document.getElementById('login-form');
+      const successBox = document.getElementById('auth-success');
+      const headingBlock = document.getElementById('auth-heading-block');
+      const authTitle = document.getElementById('auth-title');
+      const authSubtitle = document.getElementById('auth-subtitle');
+      const headerLoginBtn = document.getElementById('header-login-btn');
+
+      const usernameInput = document.getElementById('reg-username');
+      const avatarPreview = document.getElementById('avatar-preview');
+      const styleButtons = document.querySelectorAll('.avatar-style-btn');
+      let currentAvatarStyle = 'pixel-art';
+
+      function getAvatarUrl(style, seed) {
+        const cleanSeed = (seed || '').trim() || 'CultFan';
+        return 'https://api.dicebear.com/9.x/' + encodeURIComponent(style) + '/svg?seed=' + encodeURIComponent(cleanSeed);
+      }
+
+      function updateAvatar() {
+        avatarPreview.src = getAvatarUrl(currentAvatarStyle, usernameInput.value);
+      }
+
+      styleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          styleButtons.forEach((b) => b.classList.remove('is-selected'));
+          btn.classList.add('is-selected');
+          currentAvatarStyle = btn.dataset.style;
+          updateAvatar();
+        });
+      });
+
+      usernameInput.addEventListener('input', () => {
+        // Автоматично прибираємо @ на початку, якщо користувач його вставив
+        if (usernameInput.value.startsWith('@')) {
+          usernameInput.value = usernameInput.value.slice(1);
+        }
+        updateAvatar();
+      });
+
+      // Перемикання вкладок Реєстрація / Вхід
+      function setMode(mode) {
+        successBox.hidden = true;
+        headingBlock.hidden = false;
+
+        const isLogin = mode === 'login';
+        tabRegister.classList.toggle('is-active', !isLogin);
+        tabRegister.setAttribute('aria-selected', String(!isLogin));
+        tabLogin.classList.toggle('is-active', isLogin);
+        tabLogin.setAttribute('aria-selected', String(isLogin));
+
+        registerForm.hidden = isLogin;
+        loginForm.hidden = !isLogin;
+
+        if (isLogin) {
+          authTitle.textContent = 'З поверненням!';
+          authSubtitle.textContent = 'Увійди, щоб продовжити вести свої списки.';
+          document.title = 'Вхід | CultLog';
+        } else {
+          authTitle.textContent = 'Створи свій CultLog';
+          authSubtitle.textContent = 'Займе менше хвилини — і твій профіль готовий.';
+          document.title = 'Реєстрація | CultLog';
+        }
+      }
+
+      tabRegister.addEventListener('click', () => setMode('register'));
+      tabLogin.addEventListener('click', () => setMode('login'));
+      headerLoginBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        setMode('login');
+      });
+
+      document.querySelectorAll('[data-switch]').forEach((btn) => {
+        btn.addEventListener('click', () => setMode(btn.dataset.switch));
+      });
+
+      if (window.location.hash === '#login') {
+        setMode('login');
+      }
+
+      // Показати / приховати пароль
+      document.querySelectorAll('.toggle-pw').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.target);
+          const isHidden = input.type === 'password';
+          input.type = isHidden ? 'text' : 'password';
+          btn.textContent = isHidden ? 'Схов.' : 'Показ.';
+        });
+      });
+
+      // Індикатор надійності пароля
+      const pwInput = document.getElementById('reg-password');
+      const pwBars = document.querySelectorAll('.pw-bar');
+      const pwHint = document.getElementById('pw-hint');
+
+      function evaluatePassword(val) {
+        let score = 0;
+        if (val.length >= 6) score++;
+        if (val.length >= 10) score++;
+        if (/[A-ZА-ЯІЇЄ]/.test(val) && /[a-zа-яіїє]/.test(val)) score++;
+        if (/\d/.test(val) || /[^A-Za-zА-Яа-яІіЇїЄє0-9]/.test(val)) score++;
+        return score;
+      }
+
+      pwInput.addEventListener('input', () => {
+        const val = pwInput.value;
+        const score = val ? evaluatePassword(val) : 0;
+        const palette = ['#e6e2da', '#8b0000', '#b07d2b', '#4d7c5b', '#2d6a4f'];
+        const labels = ['Надійність', 'Слабкий', 'Середній', 'Добрий', 'Сильний'];
+
+        pwBars.forEach((bar, idx) => {
+          bar.style.background = idx < score ? palette[score] : '#e6e2da';
+        });
+        pwHint.textContent = labels[score];
+      });
+
+      function setError(inputEl, errId, show, msg) {
+        const errEl = document.getElementById(errId);
+        if (inputEl && inputEl.classList) {
+          inputEl.classList.toggle('is-invalid', show);
+        }
+        if (msg) errEl.textContent = msg;
+        errEl.classList.toggle('is-visible', show);
+        return !show;
+      }
+
+      function showSuccess(user, isNew) {
+        registerForm.hidden = true;
+        loginForm.hidden = true;
+        headingBlock.hidden = true;
+        successBox.hidden = false;
+
+        document.getElementById('success-avatar').src = user.avatar;
+        document.getElementById('success-title').textContent = isNew
+          ? 'Вітаємо в CultLog, ' + user.name + '!'
+          : 'Раді бачити знову, ' + user.name + '!';
+        document.getElementById('success-handle').textContent =
+          '@' + user.username + (user.email ? ' · ' + user.email : '');
+
+        const tagsWrap = document.getElementById('success-tags');
+        tagsWrap.innerHTML = '';
+        (user.categories || []).forEach((cat) => {
+          const span = document.createElement('span');
+          span.className = 'success-tag';
+          span.textContent = cat;
+          tagsWrap.appendChild(span);
+        });
+      }
+
+      // Сабміт реєстрації
+      registerForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const nameEl = document.getElementById('reg-name');
+        const userEl = document.getElementById('reg-username');
+        const emailEl = document.getElementById('reg-email');
+        const passEl = document.getElementById('reg-password');
+        const confirmEl = document.getElementById('reg-confirm');
+        const bioEl = document.getElementById('reg-bio');
+        const termsEl = document.getElementById('reg-terms');
+
+        const nameVal = nameEl.value.trim();
+        const userVal = userEl.value.trim();
+        const emailVal = emailEl.value.trim();
+        const passVal = passEl.value;
+        const confirmVal = confirmEl.value;
+
+        let ok = true;
+        ok = setError(nameEl, 'err-reg-name', nameVal.length < 2) && ok;
+        ok = setError(userEl, 'err-reg-username', !/^[a-zA-Z0-9_]{3,20}$/.test(userVal)) && ok;
+        ok = setError(emailEl, 'err-reg-email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) && ok;
+        ok = setError(passEl, 'err-reg-password', passVal.length < 6) && ok;
+        ok = setError(confirmEl, 'err-reg-confirm', confirmVal !== passVal || confirmVal.length === 0) && ok;
+        ok = setError(null, 'err-reg-terms', !termsEl.checked) && ok;
+
+        if (!ok) return;
+
+        const categories = Array.from(
+          registerForm.querySelectorAll('input[name="categories"]:checked')
+        ).map((cb) => cb.value);
+
+        const newUser = {
+          name: nameVal,
+          username: userVal,
+          email: emailVal,
+          bio: bioEl.value.trim(),
+          avatarStyle: currentAvatarStyle,
+          avatar: getAvatarUrl(currentAvatarStyle, userVal),
+          categories,
+          createdAt: new Date().toISOString()
+        };
+
+        try {
+          localStorage.setItem('cultlog_user', JSON.stringify(newUser));
+        } catch (err) {
+          // Ігноруємо, якщо браузер блокує localStorage у локальному режимі
+        }
+
+        showSuccess(newUser, true);
+      });
+
+      // Сабміт входу (демо)
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idEl = document.getElementById('login-identity');
+        const passEl = document.getElementById('login-password');
+        const statusEl = document.getElementById('login-status');
+
+        const idVal = idEl.value.trim().replace(/^@/, '');
+        const passVal = passEl.value;
+
+        let ok = true;
+        ok = setError(idEl, 'err-login-identity', idVal.length < 2) && ok;
+        ok = setError(passEl, 'err-login-password', passVal.length === 0) && ok;
+        if (!ok) return;
+
+        statusEl.classList.remove('is-visible');
+
+        let saved = null;
+        try {
+          const raw = localStorage.getItem('cultlog_user');
+          if (raw) saved = JSON.parse(raw);
+        } catch (err) {
+          saved = null;
+        }
+
+        if (saved && (saved.email.toLowerCase() === idVal.toLowerCase() || saved.username.toLowerCase() === idVal.toLowerCase())) {
+          showSuccess(saved, false);
+        } else {
+          const fallbackName = idVal.includes('@') ? idVal.split('@')[0] : idVal;
+          showSuccess({
+            name: fallbackName,
+            username: fallbackName.replace(/[^a-zA-Z0-9_]/g, '_') || 'critic',
+            email: idVal.includes('@') ? idVal : '',
+            avatar: getAvatarUrl('pixel-art', fallbackName),
+            categories: ['Кіно & Серіали', 'Відеоігри']
+          }, false);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
